@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Senext</title>
+    <style>
+      :root {
+        --primary: #0ff;
+        --bg: #0a0a0a;
+        --card: #111;
+        --glow: 0 0 15px #0ff;
+      }
+
+      body {
+        background: var(--bg);
+        color: #fff;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .login-box {
+        background: var(--card);
+        border: 1px solid var(--primary);
+        padding: 40px;
+        border-radius: 15px;
+        width: 100%;
+        max-width: 350px;
+        box-shadow: var(--glow);
+        text-align: center;
+      }
+
+      h2 {
+        font-size: 2rem;
+        letter-spacing: 3px;
+        color: var(--primary);
+        text-shadow: var(--glow);
+        margin-bottom: 30px;
+        text-transform: uppercase;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        background: #000;
+        border: 1px solid var(--primary);
+        color: #fff;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      input:focus {
+        box-shadow: 0 0 8px var(--primary);
+      }
+
+      .btn-container {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        text-transform: uppercase;
+      }
+
+      .login-btn {
+        background: var(--primary);
+        color: #000;
+      }
+
+      .register-btn {
+        background: transparent;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--glow);
+      }
+
+      p {
+        font-size: 0.8rem;
+        margin-top: 20px;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-box">
+      <h2>Senext</h2>
+
+      <input type="email" id="email" placeholder="E-mail" />
+      <input type="password" id="password" placeholder="Senha" />
+      <input
+        type="text"
+        id="username"
+        placeholder="Nome de Usuário (Cadastro)"
+      />
+
+      <div class="btn-container">
+        <button class="login-btn" onclick="loginUser()">Entrar</button>
+        <button class="register-btn" onclick="registerUser()">
+          Criar Conta
+        </button>
+      </div>
+
+      <p>Conectando você ao próximo nível.</p>
+    </div>
+
+    <script type="module">
+      import { register, login } from "./js/auth.js";
+
+      // Verifica se já está logado
+      if (localStorage.getItem("senext_token")) {
+        window.location.href = "index.html";
+      }
+
+      window.registerUser = () => {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const username = document.getElementById("username").value;
+
+        if (!email || !password || !username) {
+          return alert("Preencha todos os campos para se cadastrar no Senext!");
+        }
+        register(email, password, username);
+      };
+
+      window.loginUser = () => {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        if (!email || !password) {
+          return alert("E-mail e senha são obrigatórios!");
+        }
+        login(email, password);
+      };
+    </script>
+  </body>
+</html>

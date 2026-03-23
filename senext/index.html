@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Senext | Cyber Network</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <h2 class="logo">Senext</h2>
+
+        <button onclick="showFeed()">🏠 Feed</button>
+        <button onclick="showProfile()">👤 Perfil</button>
+
+        <button
+          onclick="logout()"
+          style="margin-top: auto; border-color: #ff4444; color: #ff4444"
+        >
+          🚪 Sair
+        </button>
+      </aside>
+
+      <main class="main">
+        <section id="feed">
+          <div class="create-post">
+            <textarea
+              id="postInput"
+              placeholder="O que você está pensando?"
+            ></textarea>
+
+            <div
+              style="
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                margin-top: 10px;
+              "
+            >
+              <input type="file" id="fileInput" accept="image/*" />
+              <button class="create-btn" onclick="createPostFromUI()">
+                Postar
+              </button>
+            </div>
+          </div>
+
+          <div id="postsContainer"></div>
+        </section>
+
+        <section id="profile" style="display: none">
+          <div class="profile-card">
+            <img src="assets/default-profile.png" id="profilePic" />
+            <h2 id="profileUsername">@usuario</h2>
+            <p id="profileBio">Minha bio aqui...</p>
+            <button onclick="alert('Em breve: Editar Perfil')">
+              Editar Perfil
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+
+    <script>
+      // Como o app.js é module, precisamos garantir que as funções de navegação
+      // existam no escopo global para os botões 'onclick' funcionarem.
+      // O seu app.js já faz isso com window.showFeed, etc.
+    </script>
+  </body>
+</html>
